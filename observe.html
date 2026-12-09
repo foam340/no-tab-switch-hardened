@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览器事件观察</title>
+<link rel="stylesheet" href="observer.css">
+</head>
+<body>
+<main>
+  <h1>浏览器事件观察</h1>
+  <p class="intro">切换窗口、标签页或网页全屏，回来查看浏览器按什么顺序报告这些变化。</p>
+  <dl class="readings" aria-label="当前状态">
+    <div><dt>页面焦点</dt><dd id="focusState">—</dd></div>
+    <div><dt>页面可见性</dt><dd id="visibilityState">—</dd></div>
+    <div><dt>网页全屏</dt><dd id="fullscreenState">—</dd></div>
+  </dl>
+  <div class="controls">
+    <button type="button" class="primary" id="fullscreenButton">进入网页全屏</button>
+    <p class="hint">也可以按 Esc 退出网页全屏。</p>
+  </div>
+  <p id="feedback" class="feedback" role="status"></p>
+
+  <section aria-labelledby="historyHeading">
+    <div class="log-heading">
+      <h2 id="historyHeading">事件日志</h2>
+      <button type="button" id="clearButton" disabled>清空日志</button>
+    </div>
+    <p class="hint">最新事件在最上方，最多保留 100 条，刷新后清空。</p>
+    <div class="ledger">
+      <div class="row column-labels" aria-hidden="true"><span>时间</span><span>事件</span><span>浏览器读数</span></div>
+      <p class="empty" id="empty">暂无事件。试试切到另一个窗口，或者点击「进入网页全屏」。</p>
+      <ol id="events" aria-label="最近的事件"></ol>
+    </div>
+  </section>
+</main>
+<script src="observer.js"></script>
+</body>
+</html>
